@@ -164,7 +164,7 @@ public class EmployeeController {
 
                 employee.setPosition("supervisor");
 
-                return ResponseEntity.status(400).body(new ApiResponse("Employee promoted to supervisor successfully"));
+                return ResponseEntity.status(200).body(new ApiResponse("Employee promoted to supervisor successfully"));
             }
         }
 
