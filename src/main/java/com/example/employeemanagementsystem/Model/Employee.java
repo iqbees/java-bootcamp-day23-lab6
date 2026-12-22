@@ -28,7 +28,7 @@ public class Employee {
 
     // we don't need to add @Positive here, because the minimum value is 25, so it will be positive all the time
     @NotNull(message = "Age should be not null")
-    @Min(value = 25, message = "Age should be 25 or more")
+    @Min(value = 26, message = "Age should be more than 25")
     private Integer age;
 
     @NotEmpty(message = "Position should be not empty")
