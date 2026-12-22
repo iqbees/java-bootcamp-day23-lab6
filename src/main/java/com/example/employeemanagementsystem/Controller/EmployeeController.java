@@ -92,8 +92,8 @@ public class EmployeeController {
             return ResponseEntity.status(400).body(new ApiResponse("Min age should be smaller than max age"));
         }
 
-        if (minAge < 25) {
-            return ResponseEntity.status(400).body(new ApiResponse("Min age should be 25 or more"));
+        if (minAge < 26) {
+            return ResponseEntity.status(400).body(new ApiResponse("Min age should be more than 25"));
         }
 
         List<Employee> list = new ArrayList<>();
