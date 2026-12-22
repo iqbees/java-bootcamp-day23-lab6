@@ -70,7 +70,7 @@ public class EmployeeController {
         return ResponseEntity.status(400).body(new ApiResponse("No employee found with that id"));
     }
 
-    @GetMapping("get-by-position/{position}")
+    @GetMapping("/get-by-position/{position}")
     public ResponseEntity<?> getEmployeesByPosition(@PathVariable String position) {
         if (!position.equalsIgnoreCase("supervisor") && !position.equalsIgnoreCase("coordinator")) {
             return ResponseEntity.status(400).body(new ApiResponse("Position should be either supervisor or coordinator"));
@@ -86,7 +86,7 @@ public class EmployeeController {
         return ResponseEntity.status(200).body(list);
     }
 
-    @GetMapping("get-by-age-range/{minAge}/{maxAge}")
+    @GetMapping("/get-by-age-range/{minAge}/{maxAge}")
     public ResponseEntity<?> getEmployeesByAgeRange(@PathVariable int minAge, @PathVariable int maxAge) {
         if (minAge > maxAge) {
             return ResponseEntity.status(400).body(new ApiResponse("Min age should be smaller than max age"));
@@ -127,7 +127,7 @@ public class EmployeeController {
         return ResponseEntity.status(400).body(new ApiResponse("No employee found with that id"));
     }
 
-    @GetMapping("get-with-no-annual-leave")
+    @GetMapping("/get-with-no-annual-leave")
     public ResponseEntity<List<Employee>> getEmployeesWithNoAnnualLeave() {
         List<Employee> list = new ArrayList<>();
         for (Employee employee : employees) {
