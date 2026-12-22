@@ -120,7 +120,7 @@ public class EmployeeController {
 
                 employee.setOnLeave(true);
                 employee.setAnnualLeave(employee.getAnnualLeave() - 1);
-                return ResponseEntity.status(400).body(new ApiResponse("Employee annual leave updated successfully"));
+                return ResponseEntity.status(200).body(new ApiResponse("Employee annual leave updated successfully"));
             }
         }
 
