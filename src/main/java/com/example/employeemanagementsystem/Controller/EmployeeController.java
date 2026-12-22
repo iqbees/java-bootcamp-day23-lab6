@@ -142,13 +142,19 @@ public class EmployeeController {
     @PutMapping("/promote/{requesterId}/{targetId}")
     public ResponseEntity<ApiResponse> promoteEmployee(@PathVariable String requesterId, @PathVariable String targetId) {
         // check if the requester is a supervisor
+        boolean requesterExists = false;
         for (Employee emp : employees) {
             if (emp.getId().equals(requesterId)) {
                 if (!emp.getPosition().equalsIgnoreCase("supervisor")) {
                     return ResponseEntity.status(400).body(new ApiResponse("The requester is not a supervisor"));
                 }
+                requesterExists = true;
                 break;
             }
+        }
+
+        if (!requesterExists) {
+            return ResponseEntity.status(400).body(new ApiResponse("Employee not found with requesterId=" + requesterId));
         }
 
         // validate the employee and then promote
