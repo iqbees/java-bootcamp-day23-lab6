@@ -26,7 +26,7 @@ public class Employee {
     @Pattern(regexp = "^05\\d{8}$", message = "Phone number must start with '05' and exactly 10 digits")
     private String phoneNumber;
 
-    // we don't need to add @Positive here, because the minimum value is 25, so it will be positive all the time
+    // we don't need to add @Positive here, because the minimum value is 26, so it will be positive all the time
     @NotNull(message = "Age should be not null")
     @Min(value = 26, message = "Age should be more than 25")
     private Integer age;
