@@ -35,8 +35,6 @@ public class Employee {
     @Pattern(regexp = "(?i)^(supervisor|coordinator)$", message = "Position must be either supervisor or coordinator")
     private String position;
 
-    // since it's a primitive type the default value is false, however for some reason this throws an Exception if we omit this field,
-    // so I fixed it by putting spring.jackson.deserialization.fail-on-null-for-primitives=false in application.properties
     private boolean onLeave;
 
     @JsonFormat(pattern = "yyyy-MM-dd")
